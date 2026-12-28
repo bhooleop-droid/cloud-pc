@@ -7,5 +7,6 @@
   "forwardPorts": [6080],
   "hostRequirements": {
     "cpus": 4
-  }
+  },
+  "postCreateCommand": "DEBIAN_FRONTEND=noninteractive sudo apt-get update && DEBIAN_FRONTEND=noninteractive sudo apt-get install -y ubuntu-desktop-minimal dbus-x11 && mkdir -p ~/.vnc && cat <<'EOF' > ~/.vnc/xstartup\n#!/bin/sh\nunset SESSION_MANAGER\nunset DBUS_SESSION_BUS_ADDRESS\nexport XDG_SESSION_TYPE=x11\nexport GNOME_SHELL_SESSION_MODE=ubuntu\nexec dbus-launch --exit-with-session gnome-session --session=ubuntu\nEOF\nchmod +x ~/.vnc/xstartup && (pkill -f Xvnc || true; pkill -f websockify || true; pkill -f novnc || true; /usr/local/share/desktop-init.sh || sudo /usr/local/share/desktop-init.sh || true)"
 }
